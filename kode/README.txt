@@ -16,6 +16,8 @@ Kompilasi program utama:
   g++ -std=c++17 -Wall -o sipus main.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
 Kompilasi pengujian:
   g++ -std=c++17 -Wall -o uji uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
+  .\uji
 Dengan Valgrind (Linux / Codespaces):
-  g++ -std=c++17 -Wall -g -o uji_vg uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
+  sudo apt update && sudo apt install valgrind -y
+  g++ -std=c++17 -g -o uji_vg uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
   valgrind --leak-check=full ./uji_vg
