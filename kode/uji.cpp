@@ -1,5 +1,6 @@
 #include <iostream>
 #include <sstream>
+#include <cstdio>
 #include "sipus.h"
 
 int lulus = 0, gagal = 0;
@@ -27,7 +28,14 @@ int riwayatSenyap(const Transaksi arr[], int n, const string& id) {
     return hasil;
 }
 
+void hapusFileSementara() {
+    remove("uji_tmp_anggota.txt");
+    remove("uji_tmp_buku.txt");
+    remove("uji_tmp_transaksi.txt");
+}
+
 int main() {
+    hapusFileSementara();
     DaftarBuku d;
     DaftarAnggota a;
     DaftarTransaksi t;
@@ -181,6 +189,7 @@ int main() {
     cek(d.data == nullptr && a.data == nullptr && t.data == nullptr && q.head == nullptr && sUndo.top == nullptr,
         "memori dinamis dan node pointer dibebaskan");
 
+    hapusFileSementara();        
     cout << "\n" << lulus << " lulus, " << gagal << " gagal\n";
     return gagal == 0 ? 0 : 1;
 }
