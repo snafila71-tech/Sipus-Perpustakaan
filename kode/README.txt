@@ -6,10 +6,16 @@ Anggota 2: Ni Kadek Kesya Putri
 NIM : 260530911089
 Repositori: https://github.com/snafila71-tech/Sipus-Perpustakaan.git
 
+Fitur Tambahan yang Diimplementasikan:
+1. Penyimpanan & pemuatan berkas teks (<fstream>) ke sipus_buku.txt, sipus_anggota.txt, sipus_transaksi.txt
+2. Merge sort rekursif untuk pengurutan judul buku beserta penghitung operasi perbandingan
+3. Antrean reservasi buku stok 0 menggunakan singly linked list manual (new/delete)
+4. Fitur undo transaksi peminjaman/pengembalian terakhir menggunakan stack manual
+
 Kompilasi program utama:
   g++ -std=c++17 -Wall -o sipus main.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
 Kompilasi pengujian:
   g++ -std=c++17 -Wall -o uji uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
-Dengan AddressSanitizer (tambahkan -fsanitize=address, mis.):
-  g++ -std=c++17 -Wall -fsanitize=address -o sipus_asan main.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
-  g++ -std=c++17 -Wall -fsanitize=address -o uji_asan uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
+Dengan Valgrind (Linux / Codespaces):
+  g++ -std=c++17 -Wall -g -o uji_vg uji.cpp buku.cpp anggota.cpp transaksi.cpp util.cpp
+  valgrind --leak-check=full ./uji_vg
