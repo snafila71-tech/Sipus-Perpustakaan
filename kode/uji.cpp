@@ -125,11 +125,61 @@ int main() {
     cek(riwayatSenyap(t.data, t.n, "AG-001") == 3, "F8 riwayat anggota (3 transaksi)");
     cek(riwayatSenyap(t.data, t.n, "AG-003") == 0, "F8 riwayat anggota tanpa transaksi");
 
+    bagian("Fitur Tambahan A - Penyimpanan Berkas (<fstream>)");
+    cek(simpanSemuaData(d, a, t, "uji_tmp"), "FT-A simpan data ke berkas berhasil");
+    DaftarBuku dMuat; DaftarAnggota aMuat; DaftarTransaksi tMuat;
+    inisialisasi(dMuat, 2); inisialisasi(aMuat, 2); inisialisasi(tMuat, 2);
+    cek(muatSemuaData(dMuat, aMuat, tMuat, "uji_tmp"), "FT-A muat data dari berkas berhasil");
+    cek(dMuat.n == d.n && aMuat.n == a.n && tMuat.n == t.n, "FT-A jumlah record hasil muat sesuai");
+    bebaskan(dMuat); bebaskan(aMuat); bebaskan(tMuat);
+
+    bagian("Fitur Tambahan B - Merge Sort Rekursif");
+    DaftarBuku dMerge;
+    inisialisasi(dMerge, 4);
+    tambahBuku(dMerge, {"BK-004", "Jaringan", "Rina", 2, 2021, 1, 0});
+    tambahBuku(dMerge, {"BK-002", "Struktur Data", "Wati", 0, 2024, 2, 0});
+    tambahBuku(dMerge, {"BK-001", "Algoritma", "Budi", 0, 2023, 3, 0});
+    tambahBuku(dMerge, {"BK-003", "Basis Data", "Sari", 1, 2022, 2, 0});
+    int cmpMerge = 0;
+    mergeSortJudul(dMerge, cmpMerge);
+    cek(dMerge.data[0].judul == "Algoritma" && dMerge.data[3].judul == "Struktur Data" && cmpMerge > 0,
+        "FT-B merge sort mengurutkan judul dengan benar");
+    bebaskan(dMerge);
+
+    bagian("Fitur Tambahan C - Antrean Reservasi (Linked List)");
+    AntreanReservasi q;
+    inisialisasi(q);
+    string alRes;
+    cek(!tambahReservasi(q, d, a, "AG-001", "BK-001", {6, 12, 2026}, &alRes),
+        "FT-C reservasi buku berstok > 0 ditolak");
+    cek(tambahReservasi(q, d, a, "AG-003", "BK-004", {6, 12, 2026}, &alRes) && q.jumlah == 1,
+        "FT-C reservasi buku stok 0 berhasil masuk linked list");
+    cek(!tambahReservasi(q, d, a, "AG-003", "BK-004", {6, 12, 2026}, &alRes),
+        "FT-C reservasi ganda ditolak");
+    string idTerpilih;
+    cek(prosesReservasiBerikutnya(q, "BK-004", idTerpilih) && idTerpilih == "AG-003" && q.jumlah == 0,
+        "FT-C dequeue reservasi berikutnya berhasil");
+    bebaskan(q);
+
+    bagian("Fitur Tambahan D - Undo Transaksi Terakhir (Stack)");
+    StackUndo sUndo;
+    inisialisasi(sUndo);
+    string infoUndo;
+    int stokAwal = cariKode(d, "BK-001")->stok;
+    cek(pinjamBuku(t, d, a, "AG-002", "BK-001", {7, 12, 2026}, nullptr, &sUndo),
+        "FT-D pinjam dengan pencatatan stack undo");
+    cek(undoTransaksiTerakhir(sUndo, t, d, a, infoUndo) && cariKode(d, "BK-001")->stok == stokAwal,
+        "FT-D undo transaksi peminjaman terakhir memulihkan stok");
+    cek(!undoTransaksiTerakhir(sUndo, t, d, a, infoUndo),
+        "FT-D undo pada stack kosong ditolak");
+    bebaskan(sUndo);
+
     bagian("Memori");
     bebaskan(d);
     bebaskan(a);
     bebaskan(t);
-    cek(d.data == nullptr && a.data == nullptr && t.data == nullptr, "memori dibebaskan");
+    cek(d.data == nullptr && a.data == nullptr && t.data == nullptr && q.head == nullptr && sUndo.top == nullptr,
+        "memori dinamis dan node pointer dibebaskan");
 
     cout << "\n" << lulus << " lulus, " << gagal << " gagal\n";
     return gagal == 0 ? 0 : 1;
